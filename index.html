@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tarefas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>Lista de Tarefas</h1>
+            <p class="subtitle">Organize suas atividades do dia</p>
+        </header>
+
+        <div id="task-form" class="task-form">
+            <input
+                type="text"
+                id="task-input"
+                class="task-input"
+                placeholder="Digite uma nova tarefa..."
+                autocomplete="off"
+                required
+            >
+            <button type="button" id="add-btn" class="add-btn">Adicionar</button>
+        </div>
+
+        <ul id="task-list" class="task-list">
+            
+        </ul>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
