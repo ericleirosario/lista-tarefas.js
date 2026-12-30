@@ -2,7 +2,7 @@ let inputElement = document.querySelector("#task-input");
 let buttonElement = document.querySelector("#add-btn");
 let listElement = document.querySelector("#task-list");
 
-let tasks = [];
+let tasks = JSON.parse(localStorage.getItem("@minhasTarefas")) || [];
 
 function renderTask() {
     listElement.innerHTML = "";
@@ -36,21 +36,25 @@ function renderTask() {
 
         listElement.appendChild(liElement);
     });
+
+    saveData();
 }
+
+renderTask();
 
 function addTask() {
 
-    if(inputElement.value === '') {
+    if (inputElement.value === '') {
         alert("Digite alguma tarefa");
         return false;
     } else {
         let newTask = inputElement.value;
-        
+
         tasks.push(newTask);
         inputElement.value = "";
 
         renderTask();
-        
+
     }
 }
 
@@ -59,4 +63,9 @@ buttonElement.onclick = addTask;
 function removeTask(index) {
     tasks.splice(index, 1);
     renderTask();
+    saveData();
+}
+
+function saveData() {
+    localStorage.setItem("@minhasTarefas", JSON.stringify(tasks));
 }
